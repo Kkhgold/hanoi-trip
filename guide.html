@@ -511,7 +511,7 @@ $("play").onclick=function(){if(playT){stopPlay();return}var k=0,n=DAYS[cur].s.l
   playT=setTimeout(function(){if(!playT)return;var el=$("tl").querySelectorAll(".leg")[k];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});moveAlong(L[k]||{},function(){k++;nx()})},1800)})()};
 
 // ===== 맛집 / 카페·술집 / 명소 =====
-var EMO={pho:"🍜",buncha:"🥢",banhmi:"🥖",chaca:"🐟",noodle:"🍲",viet:"🍽",bbq:"🔥",cafe:"☕",dessert:"🍨",bar:"🍺",sight:"🏛"};
+var EMO={pho:"🍜",buncha:"🥢",banhmi:"🥖",chaca:"🐟",noodle:"🍲",viet:"🍽",bbq:"🔥",cafe:"☕",dessert:"🍨",bar:"🍺",sight:"🏛",daytrip:"🚐",exchange:"💱",atm:"🏧",airport:"✈️"};
 function li(L,cls){return L&&L.length?'<ul class="'+cls+'">'+L.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':''}
 function fact(k,v){return v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':''}
 function tripRow(t){if(!t||typeof t!=="object")return '';return '<div class="trip">'+Object.keys(t).map(function(d){var v=String(t[d]),bad=/휴무|휴관|불가|닫|closed|✕|❌/i.test(v)&&!/영업|개방|가능/.test(v);return '<span class="'+(bad?'no':'yes')+'" title="'+esc(v)+'">'+(bad?'✕ ':'✓ ')+esc(d)+'</span>'}).join("")+'</div>'}
@@ -555,7 +555,7 @@ function makeList(cfg){var st={cat:"all",map:null,mk:[]};
   [].forEach.call($(cfg.chips).children,function(b){b.setAttribute("aria-pressed",b.dataset.c===st.cat?"true":"false")});photos($(cfg.list));pins()}
  function pins(){if(!g||!$(cfg.map).offsetWidth)return;if(!st.map){st.map=new g.Map($(cfg.map),mapOpt());setTimeout(drawMe,0)}var m0=st.map;st.mk.forEach(function(m){m.setMap(null)});st.mk=[];var b=new g.LatLngBounds();
   var ht=new g.Marker({map:m0,position:{lat:HOTEL[0],lng:HOTEL[1]},label:{text:"🏨",fontSize:"20px"},icon:{path:g.SymbolPath.CIRCLE,scale:0},title:"숙소 지역"});st.mk.push(ht);b.extend(ht.getPosition());
-  items().forEach(function(x){var p=x[0];var m=new g.Marker({map:m0,position:{lat:p.ll[0],lng:p.ll[1]},label:{text:EMO[p.c],fontSize:"20px"},icon:{path:g.SymbolPath.CIRCLE,scale:0},title:p.n});m.k=x[1];
+  items().forEach(function(x){var p=x[0];var m=new g.Marker({map:m0,position:{lat:p.ll[0],lng:p.ll[1]},label:{text:EMO[p.c]||"📍",fontSize:"20px"},icon:{path:g.SymbolPath.CIRCLE,scale:0},title:p.n});m.k=x[1];
    m.addListener("click",function(){var d=document.createElement("div");d.style.cssText="color:#222;font-size:13px;max-width:210px";var t=document.createElement("b");t.textContent=p.n;d.appendChild(t);d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode((p.r?"★"+p.r+" · ":"")+p.t));iw.setContent(d);iw.open({map:m0,anchor:m});
     var el=$(cfg.list).querySelector('.fd[data-k="'+x[1]+'"]');[].forEach.call($(cfg.list).children,function(e){e.classList.toggle("act",e===el)});if(el)el.scrollIntoView({behavior:"smooth",block:"center"})});
    st.mk.push(m);if(Math.hypot((p.ll[0]-HOTEL[0])*111,(p.ll[1]-HOTEL[1])*104)<4)b.extend(m.getPosition())});
