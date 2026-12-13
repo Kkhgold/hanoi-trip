@@ -51,7 +51,12 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 56px}
 .dsum{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .dsum span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 .mapw{position:sticky;top:49px;z-index:10;margin:0 -16px;padding:6px 16px 8px;background:var(--bg);box-shadow:0 8px 12px -10px rgba(0,0,0,.25)}
-.map{height:34vh;min-height:220px;max-height:380px;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:var(--sh)}
+.map{height:38vh;min-height:240px;max-height:440px;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:var(--sh)}
+.mapbig{position:absolute;top:14px;right:24px;z-index:5;font:inherit;font-size:12px;font-weight:800;border:0;border-radius:99px;padding:7px 12px;background:rgba(255,255,255,.95);color:#111;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.mapw.big{position:fixed;inset:0;z-index:100;margin:0;padding:10px 10px 12px;display:flex;flex-direction:column;box-shadow:none}
+.mapw.big .map{flex:1;height:auto;max-height:none;min-height:0}
+.mapw.big .mapbig{top:20px;right:20px}
+body.mapopen{overflow:hidden}
 .mapbar{display:flex;gap:6px;align-items:center;margin-top:8px}
 .play{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:99px;padding:7px 14px;background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s;white-space:nowrap}
 .play:active{transform:scale(.95)}
@@ -404,7 +409,7 @@ function show(t){if(TABS.indexOf(t)<0)t="plan";
  [].forEach.call(document.querySelectorAll(".bar button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
  try{history.replaceState(null,"","#"+t)}catch(e){}
  setTimeout(function(){if(t==="plan")drawDay(cur);else if(LISTS[t])LISTS[t].pins()},60)}
-document.querySelector(".bar").onclick=function(e){var b=e.target.closest("button");if(b){show(b.dataset.t);window.scrollTo({top:0,behavior:"smooth"})}};
+document.querySelector(".bar").onclick=function(e){var b=e.target.closest("button");if(b){var mw=document.querySelector(".mapw.big");if(mw)mw.querySelector(".mapbig").click();show(b.dataset.t);window.scrollTo({top:0,behavior:"smooth"})}};
 
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{threshold:.15}):null;
 function reveal(root){[].forEach.call(root.querySelectorAll(".st,.leg"),function(el,k){if(io){el.style.transitionDelay=Math.min(k*40,300)+"ms";io.observe(el)}else el.classList.add("vis")})}
@@ -523,6 +528,11 @@ function loadPh(el){if(!PL){phWait.push(el);return}var id=el.dataset.id,q=el.dat
 
 (function(){var i=$("gkm");if(!i)return;function up(){var m=(parseFloat(i.value)||0)*1000;$("g4").textContent=dong(grab(m,4))+" ("+won(grab(m,4))+")";$("g7").textContent=dong(grab(m,7))+" ("+won(grab(m,7))+")"}i.oninput=up;up()})();
 
+
+[].forEach.call(document.querySelectorAll(".mapw"),function(w){var b=document.createElement("button");b.type="button";b.className="mapbig";b.textContent="⛶ 크게 보기";w.appendChild(b);
+ b.onclick=function(){var on=!w.classList.contains("big");[].forEach.call(document.querySelectorAll(".mapw.big"),function(x){x.classList.remove("big");x.querySelector(".mapbig").textContent="⛶ 크게 보기"});
+  if(on){w.classList.add("big");b.textContent="✕ 닫기"}document.body.classList.toggle("mapopen",on)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var w=document.querySelector(".mapw.big");if(w)w.querySelector(".mapbig").click()}});
 window.__gl=function(){g=google.maps;iw=new g.InfoWindow();dm=new g.Map($("dmap"),mapOpt());
  g.importLibrary("places").then(function(l){PL=l.Place;var w=phWait;phWait=[];w.forEach(loadPh)}).catch(function(){[].forEach.call(document.querySelectorAll(".ph"),function(el){el.classList.add("done")})});
  drawDay(cur);var t=(location.hash||"#plan").slice(1);if(LISTS[t])LISTS[t].pins()};
