@@ -4,162 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>하노이 여행 총정리</title>
-<meta name="description" content="하노이 1/7 새벽 출발 ~ 1/10 밤 출발 · 6명 · 일정, 맛집·술집, 이동, 준비 총정리">
+<meta name="description" content="하노이 1/7 새벽 출발 ~ 1/10 밤 출발 · 6명 · 날짜별 동선 지도, 맛집·술집, 이동, 환전, 준비 총정리">
 <meta property="og:type" content="website">
-<meta property="og:title" content="하노이 총정리 · 1/7–1/10">
-<meta property="og:description" content="일정 · 하롱베이 · 맛집·술집 · 공항 이동 · 준비물 — 한 링크로">
+<meta property="og:title" content="🇻🇳 하노이 총정리 · 1/7–1/10">
+<meta property="og:description" content="날짜별 동선 지도 · 하롱베이 · 맛집·술집 사진 · 공항 이동 · 환전 · 준비물">
 <style>
-:root{--bg:#f5f6f4;--card:#fff;--ink:#1d2320;--sub:#66706a;--line:#e1e5e1;--ac:#c8102e;--ok:#1f7a4d;--hi:#fff7e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1d2320;--ink:#eef1ee;--sub:#9ba59f;--line:#313a35;--ac:#ff5a6e;--ok:#5fd39a;--hi:#3a3220;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141816;--card:#1d2320;--ink:#eef1ee;--sub:#9ba59f;--line:#313a35;--ac:#ff5a6e;--ok:#5fd39a;--hi:#3a3220;color-scheme:dark}
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1d2320;--sub:#6a706b;--line:#e6e1d8;--ac:#c8102e;--gold:#e0a526;--ok:#1f7a4d;--hi:#fff6df;--sh:0 6px 24px rgba(60,30,10,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121513;--card:#1c211e;--ink:#eef1ee;--sub:#9ba59f;--line:#2f3833;--ac:#ff5a6e;--gold:#f2c14e;--ok:#5fd39a;--hi:#332b1a;--sh:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121513;--card:#1c211e;--ink:#eef1ee;--sub:#9ba59f;--line:#2f3833;--ac:#ff5a6e;--gold:#f2c14e;--ok:#5fd39a;--hi:#332b1a;--sh:0 6px 24px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
-header{background:linear-gradient(135deg,#8a0f22,#c8102e 60%,#e0a526);color:#fff;padding:20px 16px 16px}
-header div{max-width:760px;margin:0 auto}
-header h1{margin:0 0 4px;font-size:22px}header p{margin:0;font-size:13px;opacity:.95}
-.bar{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px 8px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
-.bar button{flex:1 0 auto;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:8px 10px;white-space:nowrap}
-.bar button[aria-selected="true"]{background:var(--ac);color:#fff}
-main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
-.pane{display:none}.pane.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.card h2{font-size:17px;margin:0 0 6px}
-.time{display:grid;grid-template-columns:54px 1fr;gap:2px 10px;font-size:14px}
-.time b{font-variant-numeric:tabular-nums;color:var(--ac);font-weight:700}
-.time span{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:3px}
-.note{background:var(--hi);border-radius:8px;padding:8px 10px;margin:8px 0 0;font-size:13px}
-.sub{color:var(--sub);font-size:13px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--ac)}
-ul.pl{list-style:none;margin:0;padding:0}
-ul.pl li{border-top:1px solid var(--line);padding:8px 0}ul.pl li:first-child{border-top:0}
-ul.pl a{text-decoration:none}ul.pl p{margin:1px 0 0;font-size:13px;color:var(--sub)}ul.pl p.m{font-size:12px}
-ul.d{margin:4px 0;padding-left:20px}ul.d li{margin:3px 0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 16px 26px;background:linear-gradient(120deg,#7a0d1e,#c8102e 45%,#e0a526 80%,#c8102e);background-size:300% 300%;animation:pan 14s ease-in-out infinite}
+@keyframes pan{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.hero h1{margin:0;font-size:28px;letter-spacing:-.03em;line-height:1.25}
+.hero p{margin:6px 0 0;font-size:14px;opacity:.95}
+.dday{display:inline-flex;align-items:baseline;gap:6px;margin-top:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);font-weight:800}
+.dday b{font-size:22px;font-variant-numeric:tabular-nums}
+.star{position:absolute;right:-30px;top:-30px;width:190px;height:190px;opacity:.16;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lan{position:absolute;top:0;width:16px;height:26px;border-radius:8px 8px 10px 10px;background:#ffcf4a;box-shadow:0 0 18px #ffcf4a;opacity:.85;transform-origin:50% -40px;animation:sway 3.2s ease-in-out infinite}
+.lan::before{content:"";position:absolute;left:7px;top:-40px;width:1px;height:40px;background:rgba(255,255,255,.6)}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+
+/* tabs */
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:4px;padding:6px 8px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.bar button{flex:1 0 auto;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:8px 10px;white-space:nowrap;transition:background .25s,color .25s,transform .15s}
+.bar button:active{transform:scale(.96)}
+.bar button[aria-selected="true"]{background:var(--ac);color:#fff}
+main{max-width:760px;margin:0 auto;padding:8px 16px 56px}
+.pane{display:none}.pane.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.card h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--sub);font-size:13px}
+.note{background:var(--hi);border-radius:10px;padding:9px 12px;margin:10px 0 0;font-size:13px}
+
+/* day chips */
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px}
+.days button{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 4px;cursor:pointer;line-height:1.25;transition:all .25s}
+.days button b{display:block;font-size:15px}
+.days button span{font-size:11px;color:var(--sub)}
+.days button[aria-pressed="true"]{border-color:var(--dc);background:var(--dc);color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--dc) 40%,transparent)}
+.days button[aria-pressed="true"] span{color:#fff;opacity:.9}
+
+/* map */
+.mapw{position:sticky;top:50px;z-index:10;margin:0 -16px;padding:0 16px 8px;background:linear-gradient(var(--bg) 85%,transparent)}
+#dmap,#fmap{height:42vh;min-height:260px;max-height:420px;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:var(--sh)}
+.mapbar{display:flex;gap:6px;align-items:center;margin-top:8px}
+.play{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:99px;padding:7px 14px;background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
+.play:active{transform:scale(.95)}
+.dtitle{font-weight:800;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nomap{display:flex;align-items:center;justify-content:center;height:100%;color:var(--sub);font-size:13px;text-align:center;padding:20px}
+
+/* timeline */
+.tl{position:relative;margin:6px 0 0;padding-left:30px}
+.tl::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--dc),color-mix(in srgb,var(--dc) 20%,transparent))}
+.st{position:relative;display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0;box-shadow:var(--sh);cursor:pointer;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,border-color .25s,box-shadow .25s}
+.st.vis{opacity:1;transform:none}
+.st.act{border-color:var(--dc);box-shadow:0 0 0 3px color-mix(in srgb,var(--dc) 25%,transparent),var(--sh)}
+.st .num{position:absolute;left:-30px;top:12px;width:27px;height:27px;border-radius:50%;background:var(--dc);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg)}
+.st.act .num{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--bg),0 0 0 4px color-mix(in srgb,var(--dc) 50%,transparent)}50%{box-shadow:0 0 0 4px var(--bg),0 0 0 10px transparent}}
+.st .ph{flex:0 0 88px;height:88px;border-radius:10px;background:linear-gradient(110deg,var(--line) 30%,color-mix(in srgb,var(--line) 50%,var(--card)) 50%,var(--line) 70%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;overflow:hidden;position:relative}
+.st .ph.done{animation:none}
+.st .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s, transform .6s;transform:scale(1.06)}
+.st .ph img.ok{opacity:1;transform:none}
+.st .ph .em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.st .bd{min-width:0;flex:1}
+.st .tm{font-weight:800;color:var(--dc);font-size:13px;font-variant-numeric:tabular-nums}
+.st h3{margin:0;font-size:15px;line-height:1.35}
+.st p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.st .lk{font-size:12px;font-weight:700;text-decoration:none;color:var(--dc)}
+.st .cap{font-size:10px;color:var(--sub)}
+.tip{display:inline-block;margin-top:4px;font-size:12px;background:var(--hi);border-radius:6px;padding:1px 7px}
+
+/* food list */
+.chips{display:flex;gap:6px;margin:10px 0}
+.chips button{flex:1;font:inherit;font-weight:700;font-size:14px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s}
+.chips button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.fl{--dc:var(--ac)}
+.fl .st{opacity:1;transform:none}
+
+/* static sections */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--sub);font-weight:600;font-size:12px}
-.strip{display:flex;gap:4px;margin:6px 0}
-.strip div{flex:1;text-align:center;font-size:12px;padding:6px 2px;border-radius:8px;background:var(--hi);line-height:1.35}
-.chk label{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
-.chk input{margin-right:8px;transform:scale(1.2)}
+ul.d{margin:4px 0;padding-left:20px}ul.d li{margin:3px 0}
+.chk label{display:block;padding:7px 0;border-bottom:1px solid var(--line)}
+.chk input{margin-right:8px;transform:scale(1.2);accent-color:var(--ac)}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .5s ease}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.st{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><div>
-<h1>🇻🇳 하노이 여행 총정리</h1>
-<p>2027년 1/7(목) 새벽 출발 → 1/10(일) 밤 출발 → 1/11(월) 새벽 인천 도착 · 6명 · 숙소 호안끼엠 3박</p>
-</div></header>
+<header class="hero">
+ <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#ffde00" points="50,5 61,38 96,38 68,59 79,93 50,72 21,93 32,59 4,38 39,38"/></svg>
+ <i class="lan" style="right:70px;animation-delay:-.6s"></i><i class="lan" style="right:110px;top:-10px;animation-delay:-1.7s"></i><i class="lan" style="right:150px;animation-delay:-2.4s"></i>
+ <div class="in">
+  <h1>🇻🇳 하노이 여행 총정리</h1>
+  <p>2027년 1/7(목) 새벽 출발 → 1/10(일) 밤 출발 · 6명 · 호안끼엠 3박</p>
+  <div class="dday" id="dday">출발까지 <b>D-?</b></div>
+ </div>
+</header>
 <nav class="bar" role="tablist">
- <button role="tab" data-t="plan" aria-selected="true">🗓 일정</button>
+ <button role="tab" data-t="plan" aria-selected="true">🗺 날짜별 동선</button>
  <button role="tab" data-t="eat" aria-selected="false">🍜 맛집·술집</button>
  <button role="tab" data-t="move" aria-selected="false">🚕 이동</button>
- <button role="tab" data-t="tip" aria-selected="false">💡 꿀팁</button>
+ <button role="tab" data-t="tip" aria-selected="false">💡 꿀팁·환전</button>
  <button role="tab" data-t="check" aria-selected="false">✅ 준비</button>
 </nav>
 <main>
 
 <section class="pane on" id="p-plan">
-<div class="card">
-<h2>한눈에 보기</h2>
-<div class="strip">
- <div>1/7 목<br>도착·구시가지</div>
- <div>1/8 금<br>하롱베이</div>
- <div>1/9 토<br>시내 명소</div>
- <div>1/10 일<br>쇼핑·출국</div>
-</div>
-<p class="sub">하롱베이를 금요일에 넣은 이유가 있어요. 호찌민 묘소가 <b>월요일과 금요일에 문을 닫아서</b> 시내 관광은 토요일에 해야 해요. 그리고 금·토·일 저녁에는 호수 주변이 보행자 거리가 되고 야시장이 열려요.</p>
-<p class="sub">아래 시간은 비엣젯 06:25 → 09:30 / 22:50 → 05:25 항공편 기준이에요. 다른 항공편이면 앞뒤로 조정하세요.</p>
-</div>
-
-<div class="card">
-<h2>1/7(목) · 도착 &amp; 호안끼엠</h2>
-<div class="time">
-<b>06:25</b><span>인천 출발 (공항 가는 길은 '이동' 탭)</span>
-<b>09:30</b><span>노이바이 공항 도착 → 유심·환전 → 7인승 Grab 2대나 미리 예약한 밴으로 시내까지 약 45분</span>
-<b>11:00</b><span>숙소에 짐 맡기기 → 점심 <b>퍼 10 리꾸옥수</b> 또는 <b>분짜 닥킴</b></span>
-<b>13:00</b><span><b>호안끼엠 호수</b> 한 바퀴 → 응옥선 사당·테훅 다리 → <b>카페 딩</b>에서 호수 보며 에그커피</span>
-<b>14:00</b><span>체크인 후 낮잠 (새벽 비행기라 꼭 쉬세요)</span>
-<b>18:00</b><span>저녁 <b>까이 맘</b>(베트남 가정식, 6명 단체석 예약 추천)</span>
-<b>20:00</b><span><b>따히엔 맥주거리</b>에서 목욕탕 의자에 앉아 생맥주</span>
-</div>
-</div>
-
-<div class="card">
-<h2>1/8(금) · 하롱베이 당일 투어</h2>
-<div class="time">
-<b>07:30</b><span>숙소 앞에서 투어 차량 픽업 (아침은 <b>반미 25</b>에서 포장)</span>
-<b>10:30</b><span>하롱베이 도착 → 크루즈 승선, 배 위에서 해산물 점심</span>
-<b>12:00</b><span>석회암 섬들 사이로 크루즈 → 동굴(승솟 동굴 등) → 카약이나 대나무 배 체험</span>
-<b>16:00</b><span>하선 → 하노이로 출발 (고속도로로 약 2시간 반)</span>
-<b>19:30</b><span>숙소 도착 → 저녁 <b>짜까 탕롱</b>(하노이식 생선구이)</span>
-<b>21:00</b><span>금요일 밤 <b>구시가지 야시장</b>(항다오 거리) 구경 → <b>TK 로컬 크래프트 비어</b></span>
-</div>
-<div class="note">6명이면 <b>단독 투어(전용 리무진 밴 + 크루즈)</b>가 편해요. Klook이나 마이리얼트립에서 1인 약 8~15만 원이에요. 1월 하롱베이는 쌀쌀하고 안개가 낄 수 있으니 바람막이를 챙기세요.<br>대안으로 <b>닌빈</b>(짱안 보트·항무아 전망대)도 있어요. 하노이에서 약 2시간이고, 하롱베이와 고민되면 둘 중 하나를 고르면 돼요.</div>
-</div>
-
-<div class="card">
-<h2>1/9(토) · 하노이 명소</h2>
-<div class="time">
-<b>08:00</b><span><b>호찌민 묘소</b>(오전에만 개방, 긴바지 필수, 어깨 덮는 옷, 가방·카메라 맡김) → 한기둥 사원 → 대통령궁 외관</span>
-<b>10:30</b><span><b>문묘</b>(베트남 최초의 대학)</span>
-<b>12:00</b><span>점심 <b>분짜 흐엉리엔</b>(오바마 세트) 또는 <b>분짜 신뜨</b></span>
-<b>14:00</b><span><b>기찻길 마을</b>에서 카페 들어가서 구경 (기차 시간표·출입 통제 확인) → <b>성요셉 성당</b></span>
-<b>16:00</b><span>마사지 (6명이면 예약 필수, 60~90분)</span>
-<b>18:00</b><span>저녁 <b>부아 짜까</b> 또는 <b>투언 비엣 1925</b></span>
-<b>20:00</b><span><b>탕롱 수상인형극</b> (공연 약 50분, 미리 예매) → 호수 주변 <b>주말 보행자 거리</b></span>
-<b>22:00</b><span>루프탑 <b>스카이라인 하노이</b> 또는 <b>문맨 칵테일 바</b></span>
-</div>
-</div>
-
-<div class="card">
-<h2>1/10(일) · 쇼핑 &amp; 출국</h2>
-<div class="time">
-<b>09:00</b><span>아침 <b>퍼 자쭈옌</b>(오전 11시까지만 영업, 줄 섬)</span>
-<b>10:30</b><span>동쑤언 시장, 항가이 거리(실크·기념품) 구경</span>
-<b>12:00</b><span>체크아웃 후 <b>짐 맡기기</b> (늦은 체크아웃을 미리 요청해 보세요)</span>
-<b>13:00</b><span>점심 → 대형마트(롯데마트·윈마트)에서 G7 커피, 말린 망고, 라면 쇼핑</span>
-<b>16:00</b><span>마사지나 스파 한 번 더 (샤워 가능한 곳이면 출국 전에 개운해요)</span>
-<b>18:00</b><span>마지막 저녁 → <b>카페 지앙</b>에서 에그커피 원조 맛보기</span>
-<b>19:30</b><span>숙소에서 짐 찾아 공항으로 출발 (약 45분~1시간)</span>
-<b>20:30</b><span>노이바이 공항 도착 → 체크인 (22:50 출발 기준 출발 2시간 전)</span>
-</div>
-<div class="note">일요일 저녁엔 호수 주변이 보행자 거리라 차가 못 들어가요. Grab 픽업 장소를 보행자 구역 밖으로 정하고 시간 여유를 두세요.</div>
-</div>
-
-<div class="card">
-<h2>1/11(월) · 인천 도착</h2>
-<p>05:25에 도착하면 입국하고 짐 찾는 데 30분~1시간 걸려요. 집에 가는 첫차 시간은 '이동' 탭에 있어요.</p>
-</div>
+ <div class="days" id="days"></div>
+ <div class="mapw">
+  <div id="dmap"><div class="nomap">지도를 불러오는 중…</div></div>
+  <div class="mapbar"><span class="dtitle" id="dtitle"></span><button class="play" id="play">▶ 동선 재생</button></div>
+ </div>
+ <div class="tl" id="tl"></div>
+ <div class="note" id="dnote"></div>
+ <p class="sub">시간은 비엣젯 06:25 → 09:30 / 22:50 → 05:25 항공편 기준이에요. 칸을 누르면 지도에서 그 장소로 이동해요. <b>▶ 동선 재생</b>을 누르면 하루 동선을 순서대로 보여줘요.</p>
 </section>
 
 <section class="pane" id="p-eat">
-<p class="sub">이름을 누르면 구글 지도가 열려요. 평점과 영업시간은 2026-12-01 구글 지도 기준이에요. 100k동은 약 5,500원이에요.</p>
-<div class="card"><h2>🍜 맛집</h2><ul class="pl">
-<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%8D%BC%2010%20%EB%A6%AC%EA%BE%B8%EC%98%A5%EC%88%98%2010%20P.%20L%C3%BD%20Qu%E1%BB%91c%20S%C6%B0%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJAQWxiJWrNTER69Gq01PMo_g' target='_blank' rel='noopener'><b>퍼 10 리꾸옥수</b></a><p>소고기 쌀국수 · 한국인에게 제일 유명한 퍼 집</p><p class='m'>★4.1 (12,699) · ~100k동 · 오전 6:00 ~ 오후 9:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%8D%BC%20%EC%9E%90%EC%AD%88%EC%98%8C%20%28%EB%B0%94%ED%83%84%29%2049%20P.%20B%C3%A1t%20%C4%90%C3%A0n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJO7qN1b2rNTERi1n8m8ji4QU' target='_blank' rel='noopener'><b>퍼 자쭈옌 (바탄)</b></a><p>줄 서서 먹는 노포 소고기 쌀국수 · 아침·저녁만 영업</p><p class='m'>★4.3 (5,783) · ~100k동 · 오전 6:00~11:00, 오후 5:00~9:30</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%84%EC%A7%9C%20%EB%8B%A5%ED%82%B4%201%20P.%20H%C3%A0ng%20M%C3%A0nh%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJF5qJQL6rNTER5PCg1SoKopo' target='_blank' rel='noopener'><b>분짜 닥킴</b></a><p>구시가지 대표 분짜 · 넴(튀김 스프링롤) 같이</p><p class='m'>★3.9 (8,737) · 100k~200k동 · 오전 9:00 ~ 오후 9:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%84%EC%A7%9C%20%EC%8B%A0%EB%9C%A8%2063%20P.%20%C4%90%C6%B0%E1%BB%9Dng%20Th%C3%A0nh%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJK66Cd8-rNTERuT-8H-cd2QQ' target='_blank' rel='noopener'><b>분짜 신뜨</b></a><p>현지인이 많이 가는 분짜 · 점심·저녁 나눠 영업</p><p class='m'>★4.7 (1,351) · 100k~200k동 · 오전 7:00 ~ 오후 2:30, 오후 5:00~9:30</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%84%EC%A7%9C%20%ED%9D%90%EC%97%89%EB%A6%AC%EC%97%94%20%28%EC%98%A4%EB%B0%94%EB%A7%88%20%EB%B6%84%EC%A7%9C%29%2024%20P.%20L%C3%AA%20V%C4%83n%20H%C6%B0u%2C%20C%E1%BB%ADa%20Nam&query_place_id=ChIJXWi6pPKrNTER55D6MD-WZ34' target='_blank' rel='noopener'><b>분짜 흐엉리엔 (오바마 분짜)</b></a><p>오바마 세트(분짜+넴+맥주) · 호수에서 남쪽 1.2km</p><p class='m'>★4.1 (12,601) · 100k~200k동 · 오전 8:00 ~ 오후 8:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B0%98%EB%AF%B8%2025%2025%20P.%20H%C3%A0ng%20C%C3%A1%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJtRY3u3SrNTERs95UQ9jA--s' target='_blank' rel='noopener'><b>반미 25</b></a><p>길거리 반미 · 아침·간식</p><p class='m'>★4.5 (18,200) · ~100k동 · 오전 7:00 ~ 오후 9:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%A7%9C%EA%B9%8C%20%ED%83%95%EB%A1%B1%2017A%20P.%20Ch%E1%BA%A3%20C%C3%A1%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJvxBc3TSrNTERmc5NPItxzgY' target='_blank' rel='noopener'><b>짜까 탕롱</b></a><p>하노이식 생선구이 짜까 · 딜·쌀국수와 같이</p><p class='m'>★4.6 (648) · 오전 9:00 ~ 오후 11:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%95%84%20%EC%A7%9C%EA%B9%8C%209%20L%C3%BD%20Th%C6%B0%E1%BB%9Dng%20Ki%E1%BB%87t%2C%20C%E1%BB%ADa%20Nam&query_place_id=ChIJxcagwVmrNTER-7kgPE2srN8' target='_blank' rel='noopener'><b>부아 짜까</b></a><p>짜까 전문 · 평점 높은 곳</p><p class='m'>★4.8 (6,643) · 200k~300k동 · 오전 10:00 ~ 오후 2:30, 오후 5:00~10:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EA%B9%8C%EC%9D%B4%20%EB%A7%98%203%20Floors%2C%2023%20P.%20%C4%90%C3%A0o%20Duy%20T%E1%BB%AB%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJg38KTlirNTERvn1PXHQy3ec' target='_blank' rel='noopener'><b>까이 맘</b></a><p>베트남 가정식 · 6명 단체 저녁에 좋아요</p><p class='m'>★4.9 (7,152) · 200k~300k동 · 오전 10:30 ~ 오후 10:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%88%AC%EC%96%B8%20%EB%B9%84%EC%97%A3%201925%2084%20M%C3%A3%20M%C3%A2y%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJJ8BZ2jmrNTERACOlrTWhSaM' target='_blank' rel='noopener'><b>투언 비엣 1925</b></a><p>베트남 전통 요리 코스·단품</p><p class='m'>★4.8 (2,974) · 200k~300k동 · 오전 9:00 ~ 오후 11:00</p></li>
-</ul></div>
-<div class="card"><h2>☕ 카페</h2><ul class="pl">
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%20%EC%A7%80%EC%95%99%2039%20P.%20Nguy%E1%BB%85n%20H%E1%BB%AFu%20Hu%C3%A2n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJXTOF7sCrNTERY3MOxYpAo_w' target='_blank' rel='noopener'><b>카페 지앙</b></a><p>에그커피 원조집</p><p class='m'>★4.4 (17,745) · ~100k동 · 오전 7:00 ~ 오후 10:30</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%20%EB%94%A9%2013%20%C4%90inh%20Ti%C3%AAn%20Ho%C3%A0ng%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJwYgVi7-rNTERLWjR63qaaFg' target='_blank' rel='noopener'><b>카페 딩</b></a><p>호안끼엠 호수가 보이는 에그커피</p><p class='m'>★4.6 (4,962) · ~100k동 · 오전 7:00 ~ 오후 10:00</p></li>
-</ul></div>
-<div class="card"><h2>🍺 술집 · 루프탑</h2><ul class="pl">
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%94%B0%ED%9E%88%EC%97%94%20%EB%A7%A5%EC%A3%BC%EA%B1%B0%EB%A6%AC%2041-36%20P.%20L%C6%B0%C6%A1ng%20Ng%E1%BB%8Dc%20Quy%E1%BA%BFn%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJd64Vx8CrNTERulxZIacQ3Bg' target='_blank' rel='noopener'><b>따히엔 맥주거리</b></a><p>목욕탕 의자에 앉아 생맥주 · 밤이 핵심</p><p class='m'>★4.3 (10,363) · 휴무일</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B9%84%EC%95%84%20%ED%97%88%EC%9D%B4%20%EA%BC%AC%EB%96%A4%2023A%20P.%20T%C3%B4ng%20%C4%90%E1%BA%A3n%2C%20French%20Quarter%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJL-UHXACrNTERbMkt_zLC0T4' target='_blank' rel='noopener'><b>비아 허이 꼬떤</b></a><p>현지식 생맥주(비아 허이)와 안주</p><p class='m'>★4.8 (1,047) · 100k~500k동 · 오전 11:00 ~ 오후 2:00, 오후 5:00~11:30</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%95%98%EB%85%B8%EC%9D%B4%20%EB%A1%9C%EC%BB%AC%20%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8%20%EB%B9%84%EC%96%B4%202a%20P.%20B%C3%A1o%20Kh%C3%A1nh%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJrZyoAACrNTERRdD8-HIE71c' target='_blank' rel='noopener'><b>하노이 로컬 크래프트 비어</b></a><p>호수 바로 옆 수제맥주</p><p class='m'>★4.9 (234) · 100k~200k동 · 오전 9:00 ~ 오후 11:30</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=TK%20%EB%A1%9C%EC%BB%AC%20%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8%20%EB%B9%84%EC%96%B4%2012%20P.%20%C4%90inh%20Li%E1%BB%87t%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJbZVLHACrNTERjtC1ujbQgEY' target='_blank' rel='noopener'><b>TK 로컬 크래프트 비어</b></a><p>구시가지 수제맥주 · 새벽 2시까지</p><p class='m'>★4.9 (458) · 100k~200k동 · 오전 9:00 ~ 오전 2:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%A5%B4%20%EC%8B%9C%EC%97%98%20%EB%B0%94%2035%20P.%20H%C3%A0ng%20Tr%E1%BB%91ng%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJ-fgLlUCrNTERoIQkZPuhgNM' target='_blank' rel='noopener'><b>르 시엘 바</b></a><p>호수 뷰 루프탑</p><p class='m'>★4.9 (1,848) · 200k~300k동 · 오전 7:00 ~ 오전 12:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%EB%B0%94%20T%E1%BA%A7ng%209%2C%2016%20P.%20H%C3%A0ng%20Da%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJ3xVLRxWrNTERey_Y8VqLVUU' target='_blank' rel='noopener'><b>클라우드 스카이 바</b></a><p>9층 루프탑 칵테일</p><p class='m'>★4.9 (3,671) · 오후 3:30 ~ 오전 12:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8%20%ED%95%98%EB%85%B8%EC%9D%B4%2038%20P.%20Gia%20Ng%C6%B0%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJa9vugL-rNTERlQW2fYX__Xk' target='_blank' rel='noopener'><b>스카이라인 하노이</b></a><p>호수 북쪽 루프탑 · 야경</p><p class='m'>★4.8 (1,818) · 오전 11:00 ~ 오후 11:00</p></li>
-<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%AC%B8%EB%A7%A8%20%EC%B9%B5%ED%85%8C%EC%9D%BC%20%EB%B0%94%20No%203%20P.%20%E1%BA%A4u%20Tri%E1%BB%87u%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJN7MMSwCrNTERlBGuagK57jw' target='_blank' rel='noopener'><b>문맨 칵테일 바</b></a><p>성요셉 성당 근처 칵테일</p><p class='m'>★4.8 (333) · 200k~300k동 · 오후 5:00 ~ 오전 1:00</p></li>
-</ul></div>
-<p class="sub">지도에서 보기와 사진은 <a href="index.html#eat">기존 하노이 페이지의 맛집·술집 지도</a>에 있어요.</p>
+ <div class="chips" id="fc">
+  <button data-c="food" aria-pressed="true">🍜 맛집</button>
+  <button data-c="cafe" aria-pressed="false">☕ 카페</button>
+  <button data-c="bar" aria-pressed="false">🍺 술집</button>
+ </div>
+ <div class="mapw"><div id="fmap"><div class="nomap">지도를 불러오는 중…</div></div></div>
+ <div class="tl fl" id="fl" style="padding-left:0"></div>
+ <p class="sub">평점과 영업시간은 2026-12-01 구글 지도 기준이에요. 100k동은 약 5,500원이에요. 사진은 구글 지도에서 불러와요.</p>
 </section>
 
 <section class="pane" id="p-move">
@@ -246,18 +228,163 @@ th{color:var(--sub);font-weight:600;font-size:12px}
 <p class="sub">체크 표시는 이 휴대폰에만 저장돼요.</p>
 </section>
 </main>
+
 <script>
+var XP=[{"c": "food", "n": "퍼 10 리꾸옥수", "id": "ChIJAQWxiJWrNTER69Gq01PMo_g", "ll": [21.03047, 105.84876], "r": 4.1, "rv": 12699, "pr": "~100k동", "h": "오전 6:00 ~ 오후 9:00", "note": "소고기 쌀국수 · 한국인에게 제일 유명한 퍼 집", "addr": "10 P. Lý Quốc Sư, Hoàn Kiếm"}, {"c": "food", "n": "퍼 자쭈옌 (바탄)", "id": "ChIJO7qN1b2rNTERi1n8m8ji4QU", "ll": [21.033624, 105.846515], "r": 4.3, "rv": 5783, "pr": "~100k동", "h": "오전 6:00~11:00, 오후 5:00~9:30", "note": "줄 서서 먹는 노포 소고기 쌀국수 · 아침·저녁만 영업", "addr": "49 P. Bát Đàn, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "food", "n": "분짜 닥킴", "id": "ChIJF5qJQL6rNTER5PCg1SoKopo", "ll": [21.032249, 105.848209], "r": 3.9, "rv": 8737, "pr": "100k~200k동", "h": "오전 9:00 ~ 오후 9:00", "note": "구시가지 대표 분짜 · 넴(튀김 스프링롤) 같이", "addr": "1 P. Hàng Mành, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "food", "n": "분짜 신뜨", "id": "ChIJK66Cd8-rNTERuT-8H-cd2QQ", "ll": [21.031042, 105.847249], "r": 4.7, "rv": 1351, "pr": "100k~200k동", "h": "오전 7:00 ~ 오후 2:30, 오후 5:00~9:30", "note": "현지인이 많이 가는 분짜 · 점심·저녁 나눠 영업", "addr": "63 P. Đường Thành, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "food", "n": "분짜 흐엉리엔 (오바마 분짜)", "id": "ChIJXWi6pPKrNTER55D6MD-WZ34", "ll": [21.018137, 105.853893], "r": 4.1, "rv": 12601, "pr": "100k~200k동", "h": "오전 8:00 ~ 오후 8:00", "note": "오바마 세트(분짜+넴+맥주) · 호수에서 남쪽 1.2km", "addr": "24 P. Lê Văn Hưu, Cửa Nam"}, {"c": "food", "n": "반미 25", "id": "ChIJtRY3u3SrNTERs95UQ9jA--s", "ll": [21.036113, 105.848577], "r": 4.5, "rv": 18200, "pr": "~100k동", "h": "오전 7:00 ~ 오후 9:00", "note": "길거리 반미 · 아침·간식", "addr": "25 P. Hàng Cá, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "food", "n": "짜까 탕롱", "id": "ChIJvxBc3TSrNTERmc5NPItxzgY", "ll": [21.035633, 105.849346], "r": 4.6, "rv": 648, "pr": "", "h": "오전 9:00 ~ 오후 11:00", "note": "하노이식 생선구이 짜까 · 딜·쌀국수와 같이", "addr": "17A P. Chả Cá, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "food", "n": "부아 짜까", "id": "ChIJxcagwVmrNTER-7kgPE2srN8", "ll": [21.02115, 105.856972], "r": 4.8, "rv": 6643, "pr": "200k~300k동", "h": "오전 10:00 ~ 오후 2:30, 오후 5:00~10:00", "note": "짜까 전문 · 평점 높은 곳", "addr": "9 Lý Thường Kiệt, Cửa Nam"}, {"c": "food", "n": "까이 맘", "id": "ChIJg38KTlirNTERvn1PXHQy3ec", "ll": [21.036394, 105.852651], "r": 4.9, "rv": 7152, "pr": "200k~300k동", "h": "오전 10:30 ~ 오후 10:00", "note": "베트남 가정식 · 6명 단체 저녁에 좋아요", "addr": "3 Floors, 23 P. Đào Duy Từ, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "food", "n": "투언 비엣 1925", "id": "ChIJJ8BZ2jmrNTERACOlrTWhSaM", "ll": [21.034377, 105.85337], "r": 4.8, "rv": 2974, "pr": "200k~300k동", "h": "오전 9:00 ~ 오후 11:00", "note": "베트남 전통 요리 코스·단품", "addr": "84 Mã Mây, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "cafe", "n": "카페 지앙", "id": "ChIJXTOF7sCrNTERY3MOxYpAo_w", "ll": [21.033466, 105.854518], "r": 4.4, "rv": 17745, "pr": "~100k동", "h": "오전 7:00 ~ 오후 10:30", "note": "에그커피 원조집", "addr": "39 P. Nguyễn Hữu Huân, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "cafe", "n": "카페 딩", "id": "ChIJwYgVi7-rNTERLWjR63qaaFg", "ll": [21.032004, 105.852169], "r": 4.6, "rv": 4962, "pr": "~100k동", "h": "오전 7:00 ~ 오후 10:00", "note": "호안끼엠 호수가 보이는 에그커피", "addr": "13 Đinh Tiên Hoàng, Hoàn Kiếm"}, {"c": "bar", "n": "따히엔 맥주거리", "id": "ChIJd64Vx8CrNTERulxZIacQ3Bg", "ll": [21.034621, 105.85234], "r": 4.3, "rv": 10363, "pr": "", "h": "휴무일", "note": "목욕탕 의자에 앉아 생맥주 · 밤이 핵심", "addr": "41-36 P. Lương Ngọc Quyến, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "bar", "n": "비아 허이 꼬떤", "id": "ChIJL-UHXACrNTERbMkt_zLC0T4", "ll": [21.025494, 105.858135], "r": 4.8, "rv": 1047, "pr": "100k~500k동", "h": "오전 11:00 ~ 오후 2:00, 오후 5:00~11:30", "note": "현지식 생맥주(비아 허이)와 안주", "addr": "23A P. Tông Đản, French Quarter, Hoàn Kiếm"}, {"c": "bar", "n": "하노이 로컬 크래프트 비어", "id": "ChIJrZyoAACrNTERRdD8-HIE71c", "ll": [21.030223, 105.850537], "r": 4.9, "rv": 234, "pr": "100k~200k동", "h": "오전 9:00 ~ 오후 11:30", "note": "호수 바로 옆 수제맥주", "addr": "2a P. Báo Khánh, Hoàn Kiếm"}, {"c": "bar", "n": "TK 로컬 크래프트 비어", "id": "ChIJbZVLHACrNTERjtC1ujbQgEY", "ll": [21.033393, 105.852555], "r": 4.9, "rv": 458, "pr": "100k~200k동", "h": "오전 9:00 ~ 오전 2:00", "note": "구시가지 수제맥주 · 새벽 2시까지", "addr": "12 P. Đinh Liệt, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "bar", "n": "르 시엘 바", "id": "ChIJ-fgLlUCrNTERoIQkZPuhgNM", "ll": [21.03066, 105.84965], "r": 4.9, "rv": 1848, "pr": "200k~300k동", "h": "오전 7:00 ~ 오전 12:00", "note": "호수 뷰 루프탑", "addr": "35 P. Hàng Trống, Hoàn Kiếm"}, {"c": "bar", "n": "클라우드 스카이 바", "id": "ChIJ3xVLRxWrNTERey_Y8VqLVUU", "ll": [21.03108, 105.84662], "r": 4.9, "rv": 3671, "pr": "", "h": "오후 3:30 ~ 오전 12:00", "note": "9층 루프탑 칵테일", "addr": "Tầng 9, 16 P. Hàng Da, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "bar", "n": "스카이라인 하노이", "id": "ChIJa9vugL-rNTERlQW2fYX__Xk", "ll": [21.033097, 105.852329], "r": 4.8, "rv": 1818, "pr": "", "h": "오전 11:00 ~ 오후 11:00", "note": "호수 북쪽 루프탑 · 야경", "addr": "38 P. Gia Ngư, Phố cổ Hà Nội, Hoàn Kiếm"}, {"c": "bar", "n": "문맨 칵테일 바", "id": "ChIJN7MMSwCrNTERlBGuagK57jw", "ll": [21.028531, 105.848389], "r": 4.8, "rv": 333, "pr": "200k~300k동", "h": "오후 5:00 ~ 오전 1:00", "note": "성요셉 성당 근처 칵테일", "addr": "No 3 P. Ấu Triệu, Hoàn Kiếm"}];
+function P(n){for(var i=0;i<XP.length;i++)if(XP[i].n===n)return XP[i];return null}
+var HOTEL=[21.0335,105.8510];
+// s: [시간, 제목, 설명, 위치(또는 장소이름), 검색어, 이모지, 팁]
+var DAYS=[
+ {d:"1/7",w:"목",t:"도착 & 호안끼엠",c:"#c8102e",note:"새벽 비행기라 오후엔 꼭 낮잠을 자세요. 첫날 저녁은 6명이라 까이 맘에 단체석을 예약해 두면 좋아요.",s:[
+  ["09:30","노이바이 국제공항 도착","유심·환전(소액) → 7인승 Grab 2대나 예약한 밴으로 시내까지 약 45분",[21.2187,105.8042],"Noi Bai International Airport","✈️","공항 환전은 1인 20~30달러만"],
+  ["11:00","퍼 10 리꾸옥수","소고기 쌀국수 · 한국인에게 제일 유명한 퍼 집","퍼 10 리꾸옥수",null,"🍜"],
+  ["12:30","호안끼엠 호수 · 응옥선 사당","호수 한 바퀴 → 빨간 테훅 다리 건너 응옥선 사당",[21.0307,105.8524],"Ngoc Son Temple Hanoi","🏯"],
+  ["13:30","카페 딩","호수가 보이는 2층에서 에그커피","카페 딩",null,"☕"],
+  ["14:00","숙소 체크인 · 낮잠","호안끼엠 숙소 (새벽 비행 피로 회복)",HOTEL,null,"🏨"],
+  ["18:00","까이 맘","베트남 가정식 · 6명 단체 저녁","까이 맘",null,"🍲","단체석 예약 추천"],
+  ["20:00","따히엔 맥주거리","목욕탕 의자에 앉아 생맥주 한 잔","따히엔 맥주거리",null,"🍺"]]},
+ {d:"1/8",w:"금",t:"하롱베이 당일 투어",c:"#0e7490",note:"6명이면 단독 투어(전용 리무진 밴 + 크루즈)가 편해요. Klook이나 마이리얼트립에서 1인 약 8~15만 원이에요. 1월 하롱베이는 쌀쌀하고 안개가 낄 수 있어요. 대안으로 닌빈(짱안 보트·항무아)도 있어요.",s:[
+  ["07:00","반미 25","아침 반미 포장해서 투어 차량 탑승","반미 25",null,"🥖"],
+  ["07:30","숙소 앞 픽업","전용 밴으로 고속도로 약 2시간 반",HOTEL,null,"🚐"],
+  ["10:30","뚜언쩌우 선착장","크루즈 승선 · 배 위에서 해산물 점심",[20.9265,106.9901],"Tuan Chau International Marina","🛳"],
+  ["12:30","승솟 동굴 · 석회암 섬","하롱베이에서 가장 큰 동굴 → 카약이나 대나무 배",[20.8434,107.0878],"Sung Sot Cave Ha Long","🏝","바람막이 꼭 챙기기"],
+  ["19:30","짜까 탕롱","돌아와서 하노이식 생선구이 짜까","짜까 탕롱",null,"🐟"],
+  ["21:00","구시가지 주말 야시장","금·토·일 저녁 항다오 거리 야시장",[21.0349,105.8508],"Hang Dao Night Market Hanoi","🏮"],
+  ["22:00","TK 로컬 크래프트 비어","수제맥주 · 새벽 2시까지","TK 로컬 크래프트 비어",null,"🍻"]]},
+ {d:"1/9",w:"토",t:"하노이 명소",c:"#b45309",note:"호찌민 묘소는 월요일·금요일 휴무라 토요일에 가요. 오전에만 열고 긴바지가 필수예요. 가방은 맡겨야 해요. 수상인형극은 미리 예매하세요.",s:[
+  ["08:00","호찌민 묘소","오전에만 개방 · 긴바지 필수 · 어깨 덮는 옷",[21.0368,105.8346],"Ho Chi Minh Mausoleum","🏛","긴바지 필수"],
+  ["09:30","한기둥 사원","연꽃 모양의 작은 사원 (묘소 바로 옆)",[21.0359,105.8337],"One Pillar Pagoda","🪷"],
+  ["10:30","문묘","베트남 최초의 대학 · 정원이 예뻐요",[21.0293,105.8355],"Temple of Literature Hanoi","📜"],
+  ["12:00","분짜 흐엉리엔 (오바마 분짜)","오바마 세트: 분짜 + 넴 + 맥주","분짜 흐엉리엔 (오바마 분짜)",null,"🥢"],
+  ["14:00","기찻길 마을","카페 안에서 기차 지나가는 것 구경 (출입 통제 확인)",[21.0297,105.8441],"Hanoi Train Street","🚂"],
+  ["15:00","성요셉 성당","고딕 성당 · 주변 골목 카페",[21.0287,105.8489],"St. Joseph's Cathedral Hanoi","⛪"],
+  ["16:00","마사지 (60~90분)","6명이면 미리 예약",[21.0300,105.8500],null,"💆"],
+  ["18:00","부아 짜까","짜까 전문 · 평점 4.8","부아 짜까",null,"🐟"],
+  ["20:00","탕롱 수상인형극","약 50분 공연 · 미리 예매",[21.0318,105.8535],"Thang Long Water Puppet Theatre","🎭","예매 필수"],
+  ["21:30","스카이라인 하노이","호수 북쪽 루프탑에서 야경","스카이라인 하노이",null,"🌃"]]},
+ {d:"1/10",w:"일",t:"쇼핑 & 출국",c:"#7c3aed",note:"일요일 저녁에는 호수 주변이 보행자 거리라 차가 못 들어가요. Grab 픽업 장소를 보행자 구역 밖으로 잡고, 공항까지 1시간으로 넉넉히 계산하세요. 남은 동은 마트에서 다 쓰세요.",s:[
+  ["09:00","퍼 자쭈옌","줄 서는 노포 쌀국수 · 오전 11시까지","퍼 자쭈옌 (바탄)",null,"🍜"],
+  ["10:30","동쑤언 시장","하노이 최대 재래시장 · 기념품",[21.0383,105.8497],"Dong Xuan Market","🛍"],
+  ["11:30","항가이 거리","실크·기념품 거리",[21.0322,105.8487],"Hang Gai Street Hanoi","🧣"],
+  ["12:00","체크아웃 · 짐 맡기기","늦은 체크아웃을 미리 요청해 보세요",HOTEL,null,"🧳"],
+  ["16:00","마사지·스파","샤워 가능한 곳이면 출국 전에 개운해요",[21.0300,105.8500],null,"💆"],
+  ["18:00","카페 지앙","에그커피 원조집에서 마지막 커피","카페 지앙",null,"☕"],
+  ["19:30","숙소에서 짐 찾아 공항으로","Grab 7인승 2대 · 약 45분~1시간",HOTEL,null,"🚕"],
+  ["20:30","노이바이 공항","22:50 출발 → 1/11 05:25 인천 도착",[21.2187,105.8042],"Noi Bai International Airport","🛫"]]}
+];
+// 장소 이름 → 좌표·place id 연결
+DAYS.forEach(function(D){D.s=D.s.map(function(a){var o={tm:a[0],n:a[1],tx:a[2],q:a[4],em:a[5],tip:a[6]};
+ if(typeof a[3]==="string"){var p=P(a[3]);if(p){o.ll=p.ll;o.id=p.id;o.meta="★"+p.r+" ("+p.rv.toLocaleString()+")"+(p.pr?" · "+p.pr:"")}}else o.ll=a[3];return o})});
+
+var $=function(id){return document.getElementById(id)};
+// D-day
+(function(){var t=new Date(2027,0,7),n=new Date();n.setHours(0,0,0,0);var d=Math.round((t-n)/864e5);
+ $("dday").innerHTML=d>0?"출발까지 <b>D-"+d+"</b>":d>=-3?"<b>여행 중</b> 🎉":"<b>다녀왔어요</b> ✈️"})();
+
+// 탭
 var TABS=["plan","eat","move","tip","check"];
 function show(t){if(TABS.indexOf(t)<0)t="plan";
- for(var i=0;i<TABS.length;i++)document.getElementById("p-"+TABS[i]).className=TABS[i]===t?"pane on":"pane";
- var b=document.querySelectorAll(".bar button");for(var j=0;j<b.length;j++)b[j].setAttribute("aria-selected",b[j].getAttribute("data-t")===t?"true":"false");
+ TABS.forEach(function(k){$("p-"+k).className=k===t?"pane on":"pane"});
+ [].forEach.call(document.querySelectorAll(".bar button"),function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});
  try{history.replaceState(null,"","#"+t)}catch(e){}
- window.scrollTo(0,0)}
-document.querySelector(".bar").onclick=function(e){var el=e.target;while(el&&el.tagName!=="BUTTON")el=el.parentNode;if(el)show(el.getAttribute("data-t"))};
-var cb=document.querySelectorAll(".chk input"),saved={};
-try{saved=JSON.parse(localStorage.getItem("hanoichk")||"{}")}catch(e){}
-for(var n=0;n<cb.length;n++){(function(i){cb[i].checked=!!saved[i];cb[i].onchange=function(){saved[i]=cb[i].checked;try{localStorage.setItem("hanoichk",JSON.stringify(saved))}catch(e){}}})(n)}
+ if(t==="eat")setTimeout(fpins,50);if(t==="plan")setTimeout(function(){drawDay(cur,true)},50)}
+document.querySelector(".bar").onclick=function(e){var b=e.target.closest("button");if(b){show(b.dataset.t);window.scrollTo({top:0,behavior:"smooth"})}};
+
+// 카드
+function card(o,i,dc){var h='<div class="st" data-i="'+i+'" style="--dc:'+dc+'">'+(i>=0?'<span class="num">'+(i+1)+'</span>':'')+
+ '<div class="ph" data-id="'+(o.id||"")+'" data-q="'+(o.q||"")+'"><span class="em">'+o.em+'</span></div><div class="bd">'+
+ (o.tm?'<div class="tm">'+o.tm+'</div>':'')+'<h3>'+o.n+'</h3><p>'+o.tx+'</p>'+(o.meta?'<p>'+o.meta+'</p>':'')+(o.h?'<p>'+o.h+'</p>':'')+
+ (o.tip?'<span class="tip">💡 '+o.tip+'</span><br>':'')+
+ ((o.id||o.q)?'<a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.q||o.n)+(o.id?'&query_place_id='+o.id:'')+'">구글 지도 →</a>':'')+
+ '<div class="cap"></div></div></div>';return h}
+
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{threshold:.15}):null;
+function reveal(root){[].forEach.call(root.querySelectorAll(".st"),function(el,k){if(io){el.style.transitionDelay=Math.min(k*60,300)+"ms";io.observe(el)}else el.classList.add("vis")})}
+
+// 날짜 버튼
+var cur=0;
+$("days").innerHTML=DAYS.map(function(D,i){return '<button data-i="'+i+'" style="--dc:'+D.c+'" aria-pressed="'+(i===0)+'"><b>'+D.d+' '+D.w+'</b><span>'+D.t+'</span></button>'}).join("");
+$("days").onclick=function(e){var b=e.target.closest("button");if(b)setDay(+b.dataset.i)};
+function setDay(i){cur=i;var D=DAYS[i];stopPlay();
+ [].forEach.call($("days").children,function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false")});
+ $("dtitle").textContent=D.d+"("+D.w+") · "+D.t;$("dtitle").style.color=D.c;
+ $("tl").style.setProperty("--dc",D.c);
+ $("tl").innerHTML=D.s.map(function(o,k){return card(o,k,D.c)}).join("");
+ $("dnote").innerHTML="💡 "+D.note;reveal($("tl"));drawDay(i);photos($("tl"))}
+$("tl").onclick=function(e){if(e.target.closest("a"))return;var c=e.target.closest(".st");if(c){stopPlay();focusStop(+c.dataset.i,true)}};
+
+// ===== Google 지도 =====
+var g=null,dm=null,fm=null,dmk=[],line=null,arrowT=null,drawT=null,iw=null,PL=null,playT=null;
+function pin(map,o,label,color){return new g.Marker({map:map,position:{lat:o.ll[0],lng:o.ll[1]},
+ label:{text:String(label),color:"#fff",fontSize:"12px",fontWeight:"800"},
+ icon:{path:g.SymbolPath.CIRCLE,scale:12,fillColor:color,fillOpacity:1,strokeColor:"#fff",strokeWeight:2.5},
+ animation:g.Animation.DROP,zIndex:10})}
+function clearDay(){dmk.forEach(function(m){m.setMap(null)});dmk=[];if(line)line.setMap(null);line=null;clearInterval(arrowT);cancelAnimationFrame(drawT)}
+function drawDay(i,refit){if(!g||!dm)return;var D=DAYS[i];clearDay();var b=new g.LatLngBounds(),pts=[];
+ D.s.forEach(function(o,k){if(!o.ll)return;var ll={lat:o.ll[0],lng:o.ll[1]};pts.push(ll);b.extend(ll);
+  setTimeout(function(){if(cur!==i)return;var m=pin(dm,o,k+1,D.c);m.k=k;m.addListener("click",function(){stopPlay();focusStop(k,false)});dmk.push(m)},120*k)});
+ dm.fitBounds(b,{top:40,bottom:30,left:30,right:30});
+ // 선이 그려지는 애니메이션 → 화살표가 흐르는 애니메이션
+ var arrow={path:g.SymbolPath.FORWARD_CLOSED_ARROW,scale:2.6,strokeColor:D.c,fillColor:D.c,fillOpacity:1};
+ line=new g.Polyline({map:dm,path:[pts[0]],strokeColor:D.c,strokeOpacity:.85,strokeWeight:4,geodesic:true,icons:[{icon:arrow,offset:"0%",repeat:"70px"}]});
+ var seg=[];for(var k=1;k<pts.length;k++)seg.push([pts[k-1],pts[k]]);
+ var t0=null,dur=Math.max(900,seg.length*260);
+ function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),f=p*seg.length,n=Math.floor(f),path=[pts[0]];
+  for(var j=0;j<n&&j<seg.length;j++)path.push(seg[j][1]);
+  if(n<seg.length){var a=seg[n][0],c=seg[n][1],r=f-n;path.push({lat:a.lat+(c.lat-a.lat)*r,lng:a.lng+(c.lng-a.lng)*r})}
+  line.setPath(path);if(p<1)drawT=requestAnimationFrame(step);else flow()}
+ drawT=requestAnimationFrame(step);
+ function flow(){var off=0;arrowT=setInterval(function(){off=(off+1)%70;var ic=line.get("icons");ic[0].offset=off+"px";line.set("icons",ic)},45)}}
+function focusStop(k,pan){var D=DAYS[cur],o=D.s[k];
+ [].forEach.call($("tl").children,function(el,j){el.classList.toggle("act",j===k)});
+ var el=$("tl").children[k];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+ if(!g||!dm||!o.ll)return;dm.panTo({lat:o.ll[0],lng:o.ll[1]});if(dm.getZoom()<15&&!(cur===1&&(k===2||k===3)))dm.setZoom(15);if(cur===1&&(k===2||k===3))dm.setZoom(11);
+ var m=dmk.filter(function(x){return x.k===k})[0];if(m){m.setAnimation(g.Animation.BOUNCE);setTimeout(function(){m.setAnimation(null)},1400);
+  var d=document.createElement("div");d.style.cssText="color:#222;font-size:13px;max-width:210px";var t=document.createElement("b");t.textContent=o.tm+" "+o.n;d.appendChild(t);d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode(o.tx));iw.setContent(d);iw.open({map:dm,anchor:m})}}
+function stopPlay(){clearTimeout(playT);playT=null;$("play").textContent="▶ 동선 재생"}
+$("play").onclick=function(){if(playT){stopPlay();return}var k=0,n=DAYS[cur].s.length;$("play").textContent="⏸ 멈춤";
+ (function nx(){focusStop(k,true);k++;if(k<n)playT=setTimeout(nx,2600);else playT=setTimeout(function(){stopPlay();if(dm&&line){var b=new g.LatLngBounds();line.getPath().forEach(function(p){b.extend(p)});dm.fitBounds(b,40)}iw&&iw.close()},2600)})()};
+
+// 맛집 지도
+var fcat="food",fmk=[];
+function flist(){var L=XP.filter(function(p){return p.c===fcat});
+ $("fl").innerHTML=L.map(function(p){return card({n:p.n,tx:p.note,meta:"★"+p.r+" ("+p.rv.toLocaleString()+")"+(p.pr?" · "+p.pr:""),h:(p.n.indexOf("따히엔")>=0?"저녁~새벽 (거리 전체)":"🕒 "+p.h),id:p.id,q:p.n+" "+(p.addr||""),em:{food:"🍜",cafe:"☕",bar:"🍺"}[p.c]},-1,"var(--ac)").replace('data-i="-1"','data-n="'+XP.indexOf(p)+'"')}).join("");
+ [].forEach.call($("fc").children,function(b){b.setAttribute("aria-pressed",b.dataset.c===fcat?"true":"false")});photos($("fl"));fpins()}
+$("fc").onclick=function(e){var b=e.target.closest("button");if(b){fcat=b.dataset.c;flist()}};
+$("fl").onclick=function(e){if(e.target.closest("a"))return;var c=e.target.closest(".st");if(!c||!fm)return;var n=+c.dataset.n,m=fmk.filter(function(x){return x.n===n})[0];
+ if(m){fm.panTo(m.getPosition());fm.setZoom(17);g.event.trigger(m,"click");window.scrollTo({top:0,behavior:"smooth"})}};
+function fpins(){if(!g||!fm)return;fmk.forEach(function(m){m.setMap(null)});fmk=[];var b=new g.LatLngBounds();
+ var ht=new g.Marker({map:fm,position:{lat:HOTEL[0],lng:HOTEL[1]},label:{text:"🏨",fontSize:"22px"},icon:{path:g.SymbolPath.CIRCLE,scale:0}});fmk.push(ht);b.extend(ht.getPosition());
+ XP.forEach(function(p,n){if(p.c!==fcat)return;var m=new g.Marker({map:fm,position:{lat:p.ll[0],lng:p.ll[1]},label:{text:{food:"🍜",cafe:"☕",bar:"🍺"}[p.c],fontSize:"22px"},icon:{path:g.SymbolPath.CIRCLE,scale:0},animation:g.Animation.DROP});m.n=n;
+  m.addListener("click",function(){var d=document.createElement("div");d.style.cssText="color:#222;font-size:13px;max-width:200px";var t=document.createElement("b");t.textContent=p.n;d.appendChild(t);d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode("★"+p.r+" · "+p.note));iw.setContent(d);iw.open({map:fm,anchor:m});
+   [].forEach.call($("fl").children,function(el){el.classList.toggle("act",+el.dataset.n===n)})});fmk.push(m);b.extend(m.getPosition())});
+ fm.fitBounds(b,30)}
+
+// 사진 (Google Places)
+var phCache={};
+function photos(root){[].forEach.call(root.querySelectorAll(".ph"),function(el){if(el.dataset.done)return;var id=el.dataset.id,q=el.dataset.q;
+ if(!PL||(!id&&!q)){if(PL||!(id||q))el.classList.add("done");return}el.dataset.done=1;var key=id||q;
+ (phCache[key]||(phCache[key]=(id?(function(){var p=new PL({id:id});return p.fetchFields({fields:["photos"]}).then(function(){return p})})():PL.searchByText({textQuery:q,fields:["photos"],maxResultCount:1}).then(function(r){return r.places[0]}))))
+ .then(function(p){var x=p&&p.photos&&p.photos[0];el.classList.add("done");if(!x)return;var im=new Image();im.alt="";im.onload=function(){im.className="ok";var em=el.querySelector(".em");if(em)em.remove()};im.src=x.getURI({maxWidth:320});el.appendChild(im);
+  var a=(x.authorAttributions||[])[0];if(a){var c=el.parentNode.querySelector(".cap");if(c)c.textContent="사진: "+a.displayName+" · Google 지도"}})
+ .catch(function(){el.classList.add("done")})})}
+
+window.__gl=function(){g=google.maps;var opt={center:{lat:21.03,lng:105.85},zoom:14,gestureHandling:"greedy",mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false};
+ dm=new g.Map($("dmap"),opt);fm=new g.Map($("fmap"),opt);iw=new g.InfoWindow();
+ g.importLibrary("places").then(function(l){PL=l.Place;photos($("tl"));photos($("fl"))}).catch(function(){});
+ drawDay(cur);fpins()};
+setTimeout(function(){if(!g){$("dmap").innerHTML=$("fmap").innerHTML='<div class="nomap">지도를 불러오지 못했어요.<br>일정과 구글 지도 링크는 그대로 볼 수 있어요.</div>';
+ [].forEach.call(document.querySelectorAll(".ph"),function(el){el.classList.add("done")})}},9000);
+
+// 체크리스트 + 진행률
+(function(){var cb=document.querySelectorAll(".chk input"),saved={};try{saved=JSON.parse(localStorage.getItem("hanoichk")||"{}")}catch(e){}
+ var box=document.querySelector(".chk h2");if(!box)return;var pr=document.createElement("div");pr.innerHTML='<div class="prog"><i></i></div><div class="sub" id="pct"></div>';box.parentNode.insertBefore(pr,box.nextSibling);
+ function up(){var n=0;[].forEach.call(cb,function(c){if(c.checked)n++});pr.querySelector("i").style.width=(n/cb.length*100)+"%";$("pct").textContent=n+" / "+cb.length+" 완료"+(n===cb.length?" 🎉 준비 끝!":"")}
+ [].forEach.call(cb,function(c,i){c.checked=!!saved[i];c.onchange=function(){saved[i]=c.checked;try{localStorage.setItem("hanoichk",JSON.stringify(saved))}catch(e){}up()}});up()})();
+
+setDay(0);flist();
 show((location.hash||"#plan").slice(1));
 </script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAA9EFrNWCj6KPlz1Rna_ab950MeYht1uo&callback=__gl&loading=async&language=ko&region=VN"></script>
 </body>
 </html>
