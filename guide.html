@@ -530,7 +530,7 @@ function foodCard(p,k){var nm=(p.m||[]).length;
  '<details><summary>🍽 메뉴·가격 '+nm+'개</summary><table class="mn">'+menuRows(p.m)+'</table>'+(p.tip?'<p class="ftip">💡 '+esc(p.tip)+'</p>':'')+'</details>'+more+
  '<div class="act2">'+(p.o?'<button class="ord" type="button" data-k="'+k+'">🗣 직원에게 보여주기</button>':'')+'<a class="lk" target="_blank" rel="noopener" href="'+gm(p)+'">구글 지도 →</a><a href="#" class="lk onmap" data-k="'+k+'">지도에서 보기</a></div></article>'}
 function moneyCard(p,k){var em={exchange:"💱",atm:"🏧",airport:"✈️"}[p.c]||"💵";
- return '<article class="fd" data-k="'+k+'"><div class="top"><div class="ph" data-q="'+esc((p.v||p.n)+" "+(p.addr||""))+'"><span class="em">'+em+'</span></div><div style="min-width:0">'+
+ return '<article class="fd" data-k="'+k+'"><div class="top"><div class="ph" data-id="'+(p.id||"")+'" data-q="'+esc(p.id?"":(p.v||p.n)+" "+(p.addr||""))+'"><span class="em">'+em+'</span></div><div style="min-width:0">'+
  '<h3>'+em+' '+esc(p.n)+'</h3><p class="vn">'+esc(p.v)+'</p><p class="mt">📍'+p.km+'km · '+esc(p.addr||"")+'</p><p class="t">'+esc(p.t)+'</p><div class="cap"></div></div></div>'+tripRow(p.trip)+
  '<dl class="facts">'+fact("🕐 영업",p.hours)+fact("🚫 휴무",p.closed)+fact("💱 환율",p.rate)+fact("💸 수수료",p.fee)+fact("🏧 한도",p.limit)+fact("💳 면제 카드",p.cards)+fact("👉 요령",p.how)+'</dl>'+
  '<details class="more"><summary>장단점·출처</summary>'+li(p.good,"gd")+li(p.bad,"bd")+srcRow(p)+'</details>'+
