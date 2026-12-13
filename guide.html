@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하노이 여행 총정리</title>
+<meta name="description" content="하노이 1/7 새벽 출발 ~ 1/10 밤 출발 · 6명 · 일정, 맛집·술집, 이동, 준비 총정리">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하노이 총정리 · 1/7–1/10">
+<meta property="og:description" content="일정 · 하롱베이 · 맛집·술집 · 공항 이동 · 준비물 — 한 링크로">
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--ink:#1d2320;--sub:#66706a;--line:#e1e5e1;--ac:#c8102e;--ok:#1f7a4d;--hi:#fff7e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1d2320;--ink:#eef1ee;--sub:#9ba59f;--line:#313a35;--ac:#ff5a6e;--ok:#5fd39a;--hi:#3a3220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--card:#1d2320;--ink:#eef1ee;--sub:#9ba59f;--line:#313a35;--ac:#ff5a6e;--ok:#5fd39a;--hi:#3a3220;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(135deg,#8a0f22,#c8102e 60%,#e0a526);color:#fff;padding:20px 16px 16px}
+header div{max-width:760px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;font-size:13px;opacity:.95}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px 8px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+.bar button{flex:1 0 auto;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:8px 10px;white-space:nowrap}
+.bar button[aria-selected="true"]{background:var(--ac);color:#fff}
+main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 6px}
+.time{display:grid;grid-template-columns:54px 1fr;gap:2px 10px;font-size:14px}
+.time b{font-variant-numeric:tabular-nums;color:var(--ac);font-weight:700}
+.time span{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:3px}
+.note{background:var(--hi);border-radius:8px;padding:8px 10px;margin:8px 0 0;font-size:13px}
+.sub{color:var(--sub);font-size:13px}
+a{color:var(--ac)}
+ul.pl{list-style:none;margin:0;padding:0}
+ul.pl li{border-top:1px solid var(--line);padding:8px 0}ul.pl li:first-child{border-top:0}
+ul.pl a{text-decoration:none}ul.pl p{margin:1px 0 0;font-size:13px;color:var(--sub)}ul.pl p.m{font-size:12px}
+ul.d{margin:4px 0;padding-left:20px}ul.d li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:12px}
+.strip{display:flex;gap:4px;margin:6px 0}
+.strip div{flex:1;text-align:center;font-size:12px;padding:6px 2px;border-radius:8px;background:var(--hi);line-height:1.35}
+.chk label{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+.chk input{margin-right:8px;transform:scale(1.2)}
+</style>
+</head>
+<body>
+<header><div>
+<h1>🇻🇳 하노이 여행 총정리</h1>
+<p>2027년 1/7(목) 새벽 출발 → 1/10(일) 밤 출발 → 1/11(월) 새벽 인천 도착 · 6명 · 숙소 호안끼엠 3박</p>
+</div></header>
+<nav class="bar" role="tablist">
+ <button role="tab" data-t="plan" aria-selected="true">🗓 일정</button>
+ <button role="tab" data-t="eat" aria-selected="false">🍜 맛집·술집</button>
+ <button role="tab" data-t="move" aria-selected="false">🚕 이동</button>
+ <button role="tab" data-t="tip" aria-selected="false">💡 꿀팁</button>
+ <button role="tab" data-t="check" aria-selected="false">✅ 준비</button>
+</nav>
+<main>
+
+<section class="pane on" id="p-plan">
+<div class="card">
+<h2>한눈에 보기</h2>
+<div class="strip">
+ <div>1/7 목<br>도착·구시가지</div>
+ <div>1/8 금<br>하롱베이</div>
+ <div>1/9 토<br>시내 명소</div>
+ <div>1/10 일<br>쇼핑·출국</div>
+</div>
+<p class="sub">하롱베이를 금요일에 넣은 이유가 있어요. 호찌민 묘소가 <b>월요일과 금요일에 문을 닫아서</b> 시내 관광은 토요일에 해야 해요. 그리고 금·토·일 저녁에는 호수 주변이 보행자 거리가 되고 야시장이 열려요.</p>
+<p class="sub">아래 시간은 비엣젯 06:25 → 09:30 / 22:50 → 05:25 항공편 기준이에요. 다른 항공편이면 앞뒤로 조정하세요.</p>
+</div>
+
+<div class="card">
+<h2>1/7(목) · 도착 &amp; 호안끼엠</h2>
+<div class="time">
+<b>06:25</b><span>인천 출발 (공항 가는 길은 '이동' 탭)</span>
+<b>09:30</b><span>노이바이 공항 도착 → 유심·환전 → 7인승 Grab 2대나 미리 예약한 밴으로 시내까지 약 45분</span>
+<b>11:00</b><span>숙소에 짐 맡기기 → 점심 <b>퍼 10 리꾸옥수</b> 또는 <b>분짜 닥킴</b></span>
+<b>13:00</b><span><b>호안끼엠 호수</b> 한 바퀴 → 응옥선 사당·테훅 다리 → <b>카페 딩</b>에서 호수 보며 에그커피</span>
+<b>14:00</b><span>체크인 후 낮잠 (새벽 비행기라 꼭 쉬세요)</span>
+<b>18:00</b><span>저녁 <b>까이 맘</b>(베트남 가정식, 6명 단체석 예약 추천)</span>
+<b>20:00</b><span><b>따히엔 맥주거리</b>에서 목욕탕 의자에 앉아 생맥주</span>
+</div>
+</div>
+
+<div class="card">
+<h2>1/8(금) · 하롱베이 당일 투어</h2>
+<div class="time">
+<b>07:30</b><span>숙소 앞에서 투어 차량 픽업 (아침은 <b>반미 25</b>에서 포장)</span>
+<b>10:30</b><span>하롱베이 도착 → 크루즈 승선, 배 위에서 해산물 점심</span>
+<b>12:00</b><span>석회암 섬들 사이로 크루즈 → 동굴(승솟 동굴 등) → 카약이나 대나무 배 체험</span>
+<b>16:00</b><span>하선 → 하노이로 출발 (고속도로로 약 2시간 반)</span>
+<b>19:30</b><span>숙소 도착 → 저녁 <b>짜까 탕롱</b>(하노이식 생선구이)</span>
+<b>21:00</b><span>금요일 밤 <b>구시가지 야시장</b>(항다오 거리) 구경 → <b>TK 로컬 크래프트 비어</b></span>
+</div>
+<div class="note">6명이면 <b>단독 투어(전용 리무진 밴 + 크루즈)</b>가 편해요. Klook이나 마이리얼트립에서 1인 약 8~15만 원이에요. 1월 하롱베이는 쌀쌀하고 안개가 낄 수 있으니 바람막이를 챙기세요.<br>대안으로 <b>닌빈</b>(짱안 보트·항무아 전망대)도 있어요. 하노이에서 약 2시간이고, 하롱베이와 고민되면 둘 중 하나를 고르면 돼요.</div>
+</div>
+
+<div class="card">
+<h2>1/9(토) · 하노이 명소</h2>
+<div class="time">
+<b>08:00</b><span><b>호찌민 묘소</b>(오전에만 개방, 긴바지 필수, 어깨 덮는 옷, 가방·카메라 맡김) → 한기둥 사원 → 대통령궁 외관</span>
+<b>10:30</b><span><b>문묘</b>(베트남 최초의 대학)</span>
+<b>12:00</b><span>점심 <b>분짜 흐엉리엔</b>(오바마 세트) 또는 <b>분짜 신뜨</b></span>
+<b>14:00</b><span><b>기찻길 마을</b>에서 카페 들어가서 구경 (기차 시간표·출입 통제 확인) → <b>성요셉 성당</b></span>
+<b>16:00</b><span>마사지 (6명이면 예약 필수, 60~90분)</span>
+<b>18:00</b><span>저녁 <b>부아 짜까</b> 또는 <b>투언 비엣 1925</b></span>
+<b>20:00</b><span><b>탕롱 수상인형극</b> (공연 약 50분, 미리 예매) → 호수 주변 <b>주말 보행자 거리</b></span>
+<b>22:00</b><span>루프탑 <b>스카이라인 하노이</b> 또는 <b>문맨 칵테일 바</b></span>
+</div>
+</div>
+
+<div class="card">
+<h2>1/10(일) · 쇼핑 &amp; 출국</h2>
+<div class="time">
+<b>09:00</b><span>아침 <b>퍼 자쭈옌</b>(오전 11시까지만 영업, 줄 섬)</span>
+<b>10:30</b><span>동쑤언 시장, 항가이 거리(실크·기념품) 구경</span>
+<b>12:00</b><span>체크아웃 후 <b>짐 맡기기</b> (늦은 체크아웃을 미리 요청해 보세요)</span>
+<b>13:00</b><span>점심 → 대형마트(롯데마트·윈마트)에서 G7 커피, 말린 망고, 라면 쇼핑</span>
+<b>16:00</b><span>마사지나 스파 한 번 더 (샤워 가능한 곳이면 출국 전에 개운해요)</span>
+<b>18:00</b><span>마지막 저녁 → <b>카페 지앙</b>에서 에그커피 원조 맛보기</span>
+<b>19:30</b><span>숙소에서 짐 찾아 공항으로 출발 (약 45분~1시간)</span>
+<b>20:30</b><span>노이바이 공항 도착 → 체크인 (22:50 출발 기준 출발 2시간 전)</span>
+</div>
+<div class="note">일요일 저녁엔 호수 주변이 보행자 거리라 차가 못 들어가요. Grab 픽업 장소를 보행자 구역 밖으로 정하고 시간 여유를 두세요.</div>
+</div>
+
+<div class="card">
+<h2>1/11(월) · 인천 도착</h2>
+<p>05:25에 도착하면 입국하고 짐 찾는 데 30분~1시간 걸려요. 집에 가는 첫차 시간은 '이동' 탭에 있어요.</p>
+</div>
+</section>
+
+<section class="pane" id="p-eat">
+<p class="sub">이름을 누르면 구글 지도가 열려요. 평점과 영업시간은 2026-12-01 구글 지도 기준이에요. 100k동은 약 5,500원이에요.</p>
+<div class="card"><h2>🍜 맛집</h2><ul class="pl">
+<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%8D%BC%2010%20%EB%A6%AC%EA%BE%B8%EC%98%A5%EC%88%98%2010%20P.%20L%C3%BD%20Qu%E1%BB%91c%20S%C6%B0%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJAQWxiJWrNTER69Gq01PMo_g' target='_blank' rel='noopener'><b>퍼 10 리꾸옥수</b></a><p>소고기 쌀국수 · 한국인에게 제일 유명한 퍼 집</p><p class='m'>★4.1 (12,699) · ~100k동 · 오전 6:00 ~ 오후 9:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%8D%BC%20%EC%9E%90%EC%AD%88%EC%98%8C%20%28%EB%B0%94%ED%83%84%29%2049%20P.%20B%C3%A1t%20%C4%90%C3%A0n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJO7qN1b2rNTERi1n8m8ji4QU' target='_blank' rel='noopener'><b>퍼 자쭈옌 (바탄)</b></a><p>줄 서서 먹는 노포 소고기 쌀국수 · 아침·저녁만 영업</p><p class='m'>★4.3 (5,783) · ~100k동 · 오전 6:00~11:00, 오후 5:00~9:30</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%84%EC%A7%9C%20%EB%8B%A5%ED%82%B4%201%20P.%20H%C3%A0ng%20M%C3%A0nh%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJF5qJQL6rNTER5PCg1SoKopo' target='_blank' rel='noopener'><b>분짜 닥킴</b></a><p>구시가지 대표 분짜 · 넴(튀김 스프링롤) 같이</p><p class='m'>★3.9 (8,737) · 100k~200k동 · 오전 9:00 ~ 오후 9:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%84%EC%A7%9C%20%EC%8B%A0%EB%9C%A8%2063%20P.%20%C4%90%C6%B0%E1%BB%9Dng%20Th%C3%A0nh%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJK66Cd8-rNTERuT-8H-cd2QQ' target='_blank' rel='noopener'><b>분짜 신뜨</b></a><p>현지인이 많이 가는 분짜 · 점심·저녁 나눠 영업</p><p class='m'>★4.7 (1,351) · 100k~200k동 · 오전 7:00 ~ 오후 2:30, 오후 5:00~9:30</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%84%EC%A7%9C%20%ED%9D%90%EC%97%89%EB%A6%AC%EC%97%94%20%28%EC%98%A4%EB%B0%94%EB%A7%88%20%EB%B6%84%EC%A7%9C%29%2024%20P.%20L%C3%AA%20V%C4%83n%20H%C6%B0u%2C%20C%E1%BB%ADa%20Nam&query_place_id=ChIJXWi6pPKrNTER55D6MD-WZ34' target='_blank' rel='noopener'><b>분짜 흐엉리엔 (오바마 분짜)</b></a><p>오바마 세트(분짜+넴+맥주) · 호수에서 남쪽 1.2km</p><p class='m'>★4.1 (12,601) · 100k~200k동 · 오전 8:00 ~ 오후 8:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B0%98%EB%AF%B8%2025%2025%20P.%20H%C3%A0ng%20C%C3%A1%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJtRY3u3SrNTERs95UQ9jA--s' target='_blank' rel='noopener'><b>반미 25</b></a><p>길거리 반미 · 아침·간식</p><p class='m'>★4.5 (18,200) · ~100k동 · 오전 7:00 ~ 오후 9:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%A7%9C%EA%B9%8C%20%ED%83%95%EB%A1%B1%2017A%20P.%20Ch%E1%BA%A3%20C%C3%A1%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJvxBc3TSrNTERmc5NPItxzgY' target='_blank' rel='noopener'><b>짜까 탕롱</b></a><p>하노이식 생선구이 짜까 · 딜·쌀국수와 같이</p><p class='m'>★4.6 (648) · 오전 9:00 ~ 오후 11:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%95%84%20%EC%A7%9C%EA%B9%8C%209%20L%C3%BD%20Th%C6%B0%E1%BB%9Dng%20Ki%E1%BB%87t%2C%20C%E1%BB%ADa%20Nam&query_place_id=ChIJxcagwVmrNTER-7kgPE2srN8' target='_blank' rel='noopener'><b>부아 짜까</b></a><p>짜까 전문 · 평점 높은 곳</p><p class='m'>★4.8 (6,643) · 200k~300k동 · 오전 10:00 ~ 오후 2:30, 오후 5:00~10:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EA%B9%8C%EC%9D%B4%20%EB%A7%98%203%20Floors%2C%2023%20P.%20%C4%90%C3%A0o%20Duy%20T%E1%BB%AB%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJg38KTlirNTERvn1PXHQy3ec' target='_blank' rel='noopener'><b>까이 맘</b></a><p>베트남 가정식 · 6명 단체 저녁에 좋아요</p><p class='m'>★4.9 (7,152) · 200k~300k동 · 오전 10:30 ~ 오후 10:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%88%AC%EC%96%B8%20%EB%B9%84%EC%97%A3%201925%2084%20M%C3%A3%20M%C3%A2y%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJJ8BZ2jmrNTERACOlrTWhSaM' target='_blank' rel='noopener'><b>투언 비엣 1925</b></a><p>베트남 전통 요리 코스·단품</p><p class='m'>★4.8 (2,974) · 200k~300k동 · 오전 9:00 ~ 오후 11:00</p></li>
+</ul></div>
+<div class="card"><h2>☕ 카페</h2><ul class="pl">
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%20%EC%A7%80%EC%95%99%2039%20P.%20Nguy%E1%BB%85n%20H%E1%BB%AFu%20Hu%C3%A2n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJXTOF7sCrNTERY3MOxYpAo_w' target='_blank' rel='noopener'><b>카페 지앙</b></a><p>에그커피 원조집</p><p class='m'>★4.4 (17,745) · ~100k동 · 오전 7:00 ~ 오후 10:30</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%B9%B4%ED%8E%98%20%EB%94%A9%2013%20%C4%90inh%20Ti%C3%AAn%20Ho%C3%A0ng%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJwYgVi7-rNTERLWjR63qaaFg' target='_blank' rel='noopener'><b>카페 딩</b></a><p>호안끼엠 호수가 보이는 에그커피</p><p class='m'>★4.6 (4,962) · ~100k동 · 오전 7:00 ~ 오후 10:00</p></li>
+</ul></div>
+<div class="card"><h2>🍺 술집 · 루프탑</h2><ul class="pl">
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%94%B0%ED%9E%88%EC%97%94%20%EB%A7%A5%EC%A3%BC%EA%B1%B0%EB%A6%AC%2041-36%20P.%20L%C6%B0%C6%A1ng%20Ng%E1%BB%8Dc%20Quy%E1%BA%BFn%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJd64Vx8CrNTERulxZIacQ3Bg' target='_blank' rel='noopener'><b>따히엔 맥주거리</b></a><p>목욕탕 의자에 앉아 생맥주 · 밤이 핵심</p><p class='m'>★4.3 (10,363) · 휴무일</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%B9%84%EC%95%84%20%ED%97%88%EC%9D%B4%20%EA%BC%AC%EB%96%A4%2023A%20P.%20T%C3%B4ng%20%C4%90%E1%BA%A3n%2C%20French%20Quarter%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJL-UHXACrNTERbMkt_zLC0T4' target='_blank' rel='noopener'><b>비아 허이 꼬떤</b></a><p>현지식 생맥주(비아 허이)와 안주</p><p class='m'>★4.8 (1,047) · 100k~500k동 · 오전 11:00 ~ 오후 2:00, 오후 5:00~11:30</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%95%98%EB%85%B8%EC%9D%B4%20%EB%A1%9C%EC%BB%AC%20%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8%20%EB%B9%84%EC%96%B4%202a%20P.%20B%C3%A1o%20Kh%C3%A1nh%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJrZyoAACrNTERRdD8-HIE71c' target='_blank' rel='noopener'><b>하노이 로컬 크래프트 비어</b></a><p>호수 바로 옆 수제맥주</p><p class='m'>★4.9 (234) · 100k~200k동 · 오전 9:00 ~ 오후 11:30</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=TK%20%EB%A1%9C%EC%BB%AC%20%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8%20%EB%B9%84%EC%96%B4%2012%20P.%20%C4%90inh%20Li%E1%BB%87t%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJbZVLHACrNTERjtC1ujbQgEY' target='_blank' rel='noopener'><b>TK 로컬 크래프트 비어</b></a><p>구시가지 수제맥주 · 새벽 2시까지</p><p class='m'>★4.9 (458) · 100k~200k동 · 오전 9:00 ~ 오전 2:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%A5%B4%20%EC%8B%9C%EC%97%98%20%EB%B0%94%2035%20P.%20H%C3%A0ng%20Tr%E1%BB%91ng%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJ-fgLlUCrNTERoIQkZPuhgNM' target='_blank' rel='noopener'><b>르 시엘 바</b></a><p>호수 뷰 루프탑</p><p class='m'>★4.9 (1,848) · 200k~300k동 · 오전 7:00 ~ 오전 12:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%EB%B0%94%20T%E1%BA%A7ng%209%2C%2016%20P.%20H%C3%A0ng%20Da%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJ3xVLRxWrNTERey_Y8VqLVUU' target='_blank' rel='noopener'><b>클라우드 스카이 바</b></a><p>9층 루프탑 칵테일</p><p class='m'>★4.9 (3,671) · 오후 3:30 ~ 오전 12:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B8%20%ED%95%98%EB%85%B8%EC%9D%B4%2038%20P.%20Gia%20Ng%C6%B0%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJa9vugL-rNTERlQW2fYX__Xk' target='_blank' rel='noopener'><b>스카이라인 하노이</b></a><p>호수 북쪽 루프탑 · 야경</p><p class='m'>★4.8 (1,818) · 오전 11:00 ~ 오후 11:00</p></li>
+<li><a href='https://www.google.com/maps/search/?api=1&query=%EB%AC%B8%EB%A7%A8%20%EC%B9%B5%ED%85%8C%EC%9D%BC%20%EB%B0%94%20No%203%20P.%20%E1%BA%A4u%20Tri%E1%BB%87u%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm&query_place_id=ChIJN7MMSwCrNTERlBGuagK57jw' target='_blank' rel='noopener'><b>문맨 칵테일 바</b></a><p>성요셉 성당 근처 칵테일</p><p class='m'>★4.8 (333) · 200k~300k동 · 오후 5:00 ~ 오전 1:00</p></li>
+</ul></div>
+<p class="sub">지도에서 보기와 사진은 <a href="index.html#eat">기존 하노이 페이지의 맛집·술집 지도</a>에 있어요.</p>
+</section>
+
+<section class="pane" id="p-move">
+<div class="card"><h2>🇰🇷 집 → 인천공항 (1/7 새벽)</h2>
+<table>
+<tr><th>출발</th><th>06:25 비엣젯 (T1)</th><th>08:00 이후 항공편 (T2)</th></tr>
+<tr><td>동탄</td><td>공항버스로는 못 맞춰요 → 자가용·택시 03:00 출발 (약 1시간 15분)</td><td>8837 첫차 04:00</td></tr>
+<tr><td>망포</td><td>자가용·택시 03:00 출발 (약 1시간 10분)</td><td>4100 영통 첫차 04:20</td></tr>
+<tr><td>강남</td><td>심야버스 N6000 강남고속터미널 03:00 → T1 약 04:10</td><td>6020 역삼역 첫차 04:00</td></tr>
+</table>
+<p class="sub">비엣젯·제주항공은 제1터미널(T1), 대한항공·베트남항공은 제2터미널(T2)이에요. 정류장 위치와 귀국 첫차 시간은 <a href="index.html#air">기존 페이지 '공항 가는 길'</a>에 있어요.</p>
+</div>
+<div class="card"><h2>🛬 1/11 새벽 인천공항 → 집</h2>
+<ul class="d">
+<li><b>동탄</b>: 8837 공항 첫차 T2 07:05, T1 07:25라 1시간쯤 기다려야 해요. 차를 공항에 뒀다면 바로 출발할 수 있어요</li>
+<li><b>망포</b>: 4100 공항 첫차 T2 06:15, T1 06:35</li>
+<li><b>강남</b>: 6020 공항 첫차 또는 공항철도 + 지하철 (첫차 약 05:20~)</li>
+</ul>
+<div class="note">6명 중 동탄·망포 쪽이 많으면 <b>장기주차장(소형 하루 약 9,000원)에 승합차 1대</b>를 두는 게 갈 때와 올 때 모두 편해요.</div>
+</div>
+<div class="card"><h2>🇻🇳 노이바이 공항 ↔ 호안끼엠</h2>
+<table>
+<tr><th>방법</th><th>시간</th><th>요금 (대략)</th></tr>
+<tr><td><b>Grab 7인승 × 2대</b></td><td>40~60분</td><td>1대에 약 30~45만동</td></tr>
+<tr><td><b>16인승 밴 미리 예약</b> (Klook 등)</td><td>40~60분</td><td>약 60~90만동, 6명과 짐을 한 번에</td></tr>
+<tr><td>86번 공항버스</td><td>약 1시간</td><td>1인 약 4.5만동, 짐 많으면 불편</td></tr>
+</table>
+<p class="sub">공항에서 호객하는 택시는 피하세요. 귀국하는 날 저녁(일요일 퇴근 시간)은 막힐 수 있으니 1시간으로 잡으세요.</p>
+</div>
+<div class="card"><h2>🚶 시내 이동</h2>
+<ul class="d">
+<li>구시가지와 호수 주변은 <b>걸어서</b> 다닐 수 있어요</li>
+<li>호찌민 묘소와 문묘는 Grab으로 10~15분이에요 (6명이면 7인승 1대 + 4인승 1대)</li>
+<li>Grab 앱은 한국에서 미리 설치해서 카드를 등록해 두세요</li>
+</ul></div>
+</section>
+
+<section class="pane" id="p-tip">
+<div class="card"><h2>🌦 1월 하노이 날씨</h2>
+<p>평균 <b>14~20℃</b>로 쌀쌀하고 흐린 날과 이슬비가 많아요. 반팔보다 <b>긴팔에 가벼운 패딩이나 바람막이</b>를 챙기세요. 실내 난방이 약한 곳이 많아요.</p></div>
+<div class="card"><h2>💵 돈</h2>
+<ul class="d">
+<li>100,000동 ≈ 5,500원이에요. 0을 세 개 지우고 55를 곱하면 원화로 바뀌어요 (예: 200k동 → 200×55 = 11,000원)</li>
+<li>환전은 한국에서 달러로 바꾼 뒤 하노이 금은방(항박 거리 등)에서 동으로 바꾸면 환율이 좋아요. 트래블 카드로 ATM에서 뽑아도 돼요</li>
+<li>노점과 맥주거리는 현금만 받아요. 식당과 카페는 카드가 되는 곳이 많아요</li>
+<li>6명이면 공금 지갑 하나 만들고 정산 앱(토스 모임통장 등)을 쓰면 편해요</li>
+</ul></div>
+<div class="card"><h2>🛂 입국 · 통신</h2>
+<ul class="d">
+<li>한국 여권은 <b>45일까지 무비자</b>예요 (여권 유효기간 6개월 이상 남아 있어야 함)</li>
+<li>eSIM이나 유심: 4일 데이터 무제한이 몇천 원 수준이에요</li>
+<li>전압 220V라 한국 충전기를 그대로 쓸 수 있어요</li>
+</ul></div>
+<div class="card"><h2>⚠️ 주의</h2>
+<ul class="d">
+<li>오토바이가 정말 많아요. 길을 건널 때는 <b>뛰지 말고 일정한 속도로</b> 걸으세요</li>
+<li>휴대폰 날치기 조심: 도로 쪽에서 폰을 들고 있지 마세요</li>
+<li>기찻길 마을은 안전 문제로 출입이 통제될 때가 있어요. 카페 안에서 구경하세요</li>
+<li>물은 생수만 드세요. 얼음은 대부분 괜찮아요</li>
+</ul></div>
+</section>
+
+<section class="pane" id="p-check">
+<div class="card chk"><h2>예약 · 준비물</h2>
+<label><input type="checkbox">왕복 항공권 6명 (가격 추이는 <a href="index.html">기존 페이지</a>)</label>
+<label><input type="checkbox">호안끼엠 숙소 3박 (2인 1실 × 3, 늦은 체크아웃·짐 보관 요청)</label>
+<label><input type="checkbox">1/7 새벽 공항 가는 차편 (자가용·콜밴·N6000)</label>
+<label><input type="checkbox">노이바이 공항 → 호텔 밴 예약</label>
+<label><input type="checkbox">1/8 하롱베이 단독 투어 6명</label>
+<label><input type="checkbox">1/9 수상인형극 6장</label>
+<label><input type="checkbox">1/9·1/10 마사지 예약</label>
+<label><input type="checkbox">1/7 저녁 까이 맘 단체석 예약</label>
+<label><input type="checkbox">eSIM·유심</label>
+<label><input type="checkbox">Grab 앱 설치하고 카드 등록</label>
+<label><input type="checkbox">달러 또는 트래블 카드</label>
+<label><input type="checkbox">긴팔·바람막이·우산 (1월은 쌀쌀함)</label>
+<label><input type="checkbox">긴바지 (호찌민 묘소)</label>
+<label><input type="checkbox">여권 유효기간 6개월 이상 남았는지 확인</label>
+<label><input type="checkbox">여행자 보험</label>
+</div>
+<p class="sub">체크 표시는 이 휴대폰에만 저장돼요.</p>
+</section>
+</main>
+<script>
+var TABS=["plan","eat","move","tip","check"];
+function show(t){if(TABS.indexOf(t)<0)t="plan";
+ for(var i=0;i<TABS.length;i++)document.getElementById("p-"+TABS[i]).className=TABS[i]===t?"pane on":"pane";
+ var b=document.querySelectorAll(".bar button");for(var j=0;j<b.length;j++)b[j].setAttribute("aria-selected",b[j].getAttribute("data-t")===t?"true":"false");
+ try{history.replaceState(null,"","#"+t)}catch(e){}
+ window.scrollTo(0,0)}
+document.querySelector(".bar").onclick=function(e){var el=e.target;while(el&&el.tagName!=="BUTTON")el=el.parentNode;if(el)show(el.getAttribute("data-t"))};
+var cb=document.querySelectorAll(".chk input"),saved={};
+try{saved=JSON.parse(localStorage.getItem("hanoichk")||"{}")}catch(e){}
+for(var n=0;n<cb.length;n++){(function(i){cb[i].checked=!!saved[i];cb[i].onchange=function(){saved[i]=cb[i].checked;try{localStorage.setItem("hanoichk",JSON.stringify(saved))}catch(e){}}})(n)}
+show((location.hash||"#plan").slice(1));
+</script>
+</body>
+</html>
