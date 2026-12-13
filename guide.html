@@ -53,8 +53,8 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 56px}
 .days button[aria-pressed="true"] span{color:#fff;opacity:.9}
 
 /* map */
-.mapw{position:sticky;top:50px;z-index:10;margin:0 -16px;padding:0 16px 8px;background:linear-gradient(var(--bg) 85%,transparent)}
-#dmap,#fmap{height:42vh;min-height:260px;max-height:420px;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:var(--sh)}
+.mapw{position:sticky;top:49px;z-index:10;margin:0 -16px;padding:6px 16px 8px;background:var(--bg);box-shadow:0 8px 12px -10px rgba(0,0,0,.25)}
+#dmap,#fmap{height:34vh;min-height:220px;max-height:380px;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:var(--sh)}
 .mapbar{display:flex;gap:6px;align-items:center;margin-top:8px}
 .play{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:99px;padding:7px 14px;background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s}
 .play:active{transform:scale(.95)}
@@ -321,7 +321,7 @@ function pin(map,o,label,color){return new g.Marker({map:map,position:{lat:o.ll[
  animation:g.Animation.DROP,zIndex:10})}
 function clearDay(){dmk.forEach(function(m){m.setMap(null)});dmk=[];if(line)line.setMap(null);line=null;clearInterval(arrowT);cancelAnimationFrame(drawT)}
 function drawDay(i,refit){if(!g||!dm)return;var D=DAYS[i];clearDay();var b=new g.LatLngBounds(),pts=[];
- D.s.forEach(function(o,k){if(!o.ll)return;var ll={lat:o.ll[0],lng:o.ll[1]};pts.push(ll);b.extend(ll);
+ D.s.forEach(function(o,k){if(!o.ll)return;var ll={lat:o.ll[0],lng:o.ll[1]};pts.push(ll);if(cur===1||Math.abs(o.ll[0]-HOTEL[0])<.1)b.extend(ll);
   setTimeout(function(){if(cur!==i)return;var m=pin(dm,o,k+1,D.c);m.k=k;m.addListener("click",function(){stopPlay();focusStop(k,false)});dmk.push(m)},120*k)});
  dm.fitBounds(b,{top:40,bottom:30,left:30,right:30});
  // 선이 그려지는 애니메이션 → 화살표가 흐르는 애니메이션
